@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品管理后台原型</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="后台导航">
+        <div class="brand">
+          <div class="brand-mark">文</div>
+          <div>
+            <strong>云锦运营台</strong>
+            <span>商品中心</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#">商品管理</a>
+          <a class="nav-item" href="#">订单管理</a>
+          <a class="nav-item" href="#">库存预警</a>
+          <a class="nav-item" href="#">营销活动</a>
+          <a class="nav-item" href="#">数据看板</a>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">电商后台 / 商品管理</p>
+            <h1>商品列表</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" title="重置筛选" id="resetFilters">
+              <span aria-hidden="true">↻</span>
+            </button>
+            <button class="primary-button save-button" type="button" id="saveChanges">保存修改</button>
+            <button class="secondary-button" type="button" id="categorySettings">类目设置</button>
+            <button class="secondary-button" type="button" id="copyShareUrl">复制网址</button>
+            <button class="secondary-button" type="button" id="exportData">导出表格</button>
+            <button class="secondary-button" type="button" id="createProduct">新建商品</button>
+          </div>
+        </header>
+
+        <section class="metric-strip" aria-label="商品概览">
+          <article class="metric">
+            <span>全部商品</span>
+            <strong id="totalCount">0</strong>
+            <small>含待售与售罄商品</small>
+          </article>
+          <article class="metric">
+            <span>在售商品</span>
+            <strong id="activeCount">0</strong>
+            <small>当前前台可见</small>
+          </article>
+          <article class="metric warning">
+            <span>库存预警</span>
+            <strong id="lowStockCount">0</strong>
+            <small>库存低于 20 件</small>
+          </article>
+          <article class="metric danger">
+            <span>已售罄</span>
+            <strong id="soldOutCount">0</strong>
+            <small>需要补货或下架</small>
+          </article>
+        </section>
+
+        <section class="toolbar" aria-label="搜索筛选">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="keywordInput" type="search" placeholder="搜索商品名称、SKU 或标签" />
+          </label>
+          <label>
+            <span>类目</span>
+            <select id="categoryFilter">
+              <option value="all">全部类目</option>
+              <option value="文具">文具</option>
+              <option value="香氛">香氛</option>
+              <option value="饰品">饰品</option>
+              <option value="摆件">摆件</option>
+              <option value="礼盒">礼盒</option>
+            </select>
+          </label>
+          <label>
+            <span>状态</span>
+            <select id="statusFilter">
+              <option value="all">全部状态</option>
+              <option value="在售">在售</option>
+              <option value="下架">下架</option>
+              <option value="待审核">待审核</option>
+            </select>
+          </label>
+          <label>
+            <span>库存</span>
+            <select id="stockFilter">
+              <option value="all">全部库存</option>
+              <option value="low">库存预警</option>
+              <option value="soldout">已售罄</option>
+              <option value="healthy">库存充足</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="batch-bar" aria-live="polite">
+          <div>
+            已选 <strong id="selectedCount">0</strong> 个商品
+            <span id="selectionHint">表格内字段可直接编辑，商品图可本地替换</span>
+          </div>
+          <div class="batch-actions">
+            <button type="button" class="secondary-button compact" data-bulk="online">批量上架</button>
+            <button type="button" class="secondary-button compact" data-bulk="offline">批量下架</button>
+            <button type="button" class="secondary-button compact" data-bulk="stock">补库存 +20</button>
+            <button type="button" class="danger-button compact" data-bulk="clear">清空选择</button>
+          </div>
+        </section>
+
+        <section class="table-wrap" aria-label="商品表格">
+          <table>
+            <thead>
+              <tr>
+                <th class="check-cell">
+                  <input id="selectAll" type="checkbox" aria-label="选择全部商品" />
+                </th>
+                <th>商品信息</th>
+                <th>类目</th>
+                <th>
+                  <button class="sort-button" type="button" data-sort="salePrice">售价</button>
+                </th>
+                <th>
+                  <button class="sort-button" type="button" data-sort="purchasePrice">采购价</button>
+                </th>
+                <th>
+                  <button class="sort-button" type="button" data-sort="stock">库存</button>
+                </th>
+                <th>状态</th>
+                <th>最近更新</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong>没有匹配的商品</strong>
+            <span>调整关键词或筛选条件后再试。</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="categoryModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+        <header class="modal-header">
+          <h2 id="categoryModalTitle">类目设置</h2>
+          <button class="icon-button" type="button" id="closeCategoryModal" title="关闭">×</button>
+        </header>
+        <div class="category-create">
+          <input id="newCategoryName" type="text" placeholder="输入新类目名称" />
+          <button class="primary-button" type="button" id="addCategory">新增类目</button>
+        </div>
+        <div class="category-list" id="categoryList"></div>
+        <p class="modal-note">修改类目名称后，同名类目会自动合并，相关商品会归到同一个类目下。</p>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

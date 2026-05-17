@@ -1,0 +1,5 @@
+cloudflared.exe
+cloudflared.*.log
+cloudflared.log
+.vercel
+node_modules

@@ -1,0 +1,142 @@
+{
+  "version": 1779022344678,
+  "categories": [
+    "文具",
+    "香氛",
+    "饰品",
+    "摆件",
+    "礼盒"
+  ],
+  "products": [
+    {
+      "id": 10,
+      "name": "新商品",
+      "sku": "SKU-NEW-0010",
+      "category": "文具",
+      "purchasePrice": 45,
+      "salePrice": 99,
+      "stock": 60,
+      "status": "待审核",
+      "updated": "2026-05-17 19:41:25",
+      "tags": "待编辑",
+      "image": ""
+    },
+    {
+      "id": 9,
+      "name": "新商品",
+      "sku": "SKU-NEW-0009",
+      "category": "文具",
+      "purchasePrice": 45,
+      "salePrice": 99,
+      "stock": 20,
+      "status": "待审核",
+      "updated": "2026-05-17 19:13:35",
+      "tags": "待编辑",
+      "image": ""
+    },
+    {
+      "id": 1,
+      "name": "苏绣花窗便签本",
+      "sku": "SKU-WJ-1001",
+      "category": "文具",
+      "purchasePrice": 18,
+      "salePrice": 37,
+      "stock": 126,
+      "status": "在售",
+      "updated": "2026-05-17 19:10:35",
+      "tags": "苏绣,笔记",
+      "image": ""
+    },
+    {
+      "id": 2,
+      "name": "山海纹样金属徽章",
+      "sku": "SKU-SP-2108",
+      "category": "饰品",
+      "purchasePrice": 26,
+      "salePrice": 59,
+      "stock": 20,
+      "status": "在售",
+      "updated": "2026-05-17 20:52:22",
+      "tags": "徽章,山海经",
+      "image": ""
+    },
+    {
+      "id": 3,
+      "name": "月下桂影香氛片",
+      "sku": "SKU-XF-0312",
+      "category": "香氛",
+      "purchasePrice": 21,
+      "salePrice": 49,
+      "stock": 0,
+      "status": "下架",
+      "updated": "05-15 13:06",
+      "tags": "香氛,礼品",
+      "image": ""
+    },
+    {
+      "id": 4,
+      "name": "青瓷釉色桌面摆件",
+      "sku": "SKU-BJ-4470",
+      "category": "摆件",
+      "purchasePrice": 82,
+      "salePrice": 168,
+      "stock": 42,
+      "status": "待审核",
+      "updated": "05-15 10:22",
+      "tags": "青瓷,桌面",
+      "image": ""
+    },
+    {
+      "id": 5,
+      "name": "四季花笺礼盒",
+      "sku": "SKU-LH-9066",
+      "category": "礼盒",
+      "purchasePrice": 96,
+      "salePrice": 199,
+      "stock": 73,
+      "status": "在售",
+      "updated": "05-14 16:51",
+      "tags": "礼盒,节庆",
+      "image": ""
+    },
+    {
+      "id": 6,
+      "name": "榫卯结构书签套装",
+      "sku": "SKU-WJ-3325",
+      "category": "文具",
+      "purchasePrice": 31,
+      "salePrice": 69,
+      "stock": 17,
+      "status": "在售",
+      "updated": "2026-05-17 20:52:22",
+      "tags": "书签,榫卯",
+      "image": ""
+    },
+    {
+      "id": 7,
+      "name": "敦煌流金耳夹",
+      "sku": "SKU-SP-5209",
+      "category": "饰品",
+      "purchasePrice": 58,
+      "salePrice": 129,
+      "stock": 36,
+      "status": "下架",
+      "updated": "05-13 20:05",
+      "tags": "敦煌,配饰",
+      "image": ""
+    },
+    {
+      "id": 8,
+      "name": "雨巷乌篷船扩香石",
+      "sku": "SKU-XF-7244",
+      "category": "香氛",
+      "purchasePrice": 39,
+      "salePrice": 89,
+      "stock": 9,
+      "status": "在售",
+      "updated": "05-13 14:38",
+      "tags": "城市礼物,香氛",
+      "image": ""
+    }
+  ]
+}
